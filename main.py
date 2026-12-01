@@ -1,9 +1,20 @@
+print("https://github.com")
+
+
 def get_float_input(prompt: str) -> float:
     while True:
         try:
             return float(input(prompt).replace(',', '.'))
         except ValueError:
             print("Ошибка! Пожалуйста, введите корректное число. Предыдущие данные сохранены.")
+
+
+def get_int_input(prompt: str) -> int:
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Ошибка! Введите целое число.")
 
 
 def calculate_triangle_area():
@@ -51,8 +62,51 @@ def find_min_abs(a: float, b: float, c: float):
     print(f"Из чисел ({a}, {b}, {c}) меньшее по модулю: {min_val} (модуль = {min_abs})")
 
 
+def lesson_1_menu():
+    while True:
+        print("\n=== Урок 1: Выберите задание ===")
+        print("2 - Площадь треугольника по координатам")
+        print("3 - Проверка числа на чётность")
+        print("4 - Меньшее по модулю из трёх чисел")
+        print("0 - Назад к выбору урока")
+
+        task = input("Введите номер задания: ").strip()
+
+        if task == "2":
+            calculate_triangle_area()
+        elif task == "3":
+            num = get_int_input("Введите целое число для проверки: ")
+            check_even_odd(num)
+        elif task == "4":
+            print("Введите три вещественных числа:")
+            a = get_float_input("Первое число: ")
+            b = get_float_input("Второе число: ")
+            c = get_float_input("Третье число: ")
+            find_min_abs(a, b, c)
+        elif task == "0":
+            break
+        else:
+            print("Такого задания нет. Попробуйте снова.")
+
+
+def main_menu():
+    while True:
+        print("\n==============================")
+        print("Выберите урок:")
+        print("1 - Урок 1 (Методы и базовые алгоритмы)")
+        print("0 - Выход из программы")
+
+        lesson = input("Введите номер урока: ").strip()
+
+        if lesson == "1":
+            lesson_1_menu()
+        elif lesson == "0":
+            print("Работа завершена.")
+            break
+        else:
+            print("Такого урока пока нет. Попробуйте снова.")
+
+
 if __name__ == "__main__":
-    calculate_triangle_area()
-    check_even_odd(42)
-    check_even_odd(17)
-    find_min_abs(-10.5, 3.2, -2.1)
+    main_menu()
+
