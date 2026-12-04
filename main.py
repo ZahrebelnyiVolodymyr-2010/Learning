@@ -1,4 +1,4 @@
-print("https://github.com")
+print("https://github.com/ZahrebelnyiVolodymyr-2010/Learning")
 
 
 def get_float_input(prompt: str) -> float:
