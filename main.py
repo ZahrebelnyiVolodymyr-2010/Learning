@@ -1,4 +1,4 @@
-print("https://github.com/ZahrebelnyiVolodymyr-2010/Learning")
+print("https://github.com")
 
 
 def get_float_input(prompt: str) -> float:
@@ -17,8 +17,8 @@ def get_int_input(prompt: str) -> int:
             print("Ошибка! Введите целое число.")
 
 
-def calculate_triangle_area():
-    print("\n--- Задание 2: Площадь треугольника ---")
+def lesson_1_task_2():
+    print("\n--- Урок 1, Задание 2: Площадь треугольника ---")
     print("Введите координаты вершин треугольника:")
     x1 = get_float_input("x1: ")
     y1 = get_float_input("y1: ")
@@ -34,16 +34,22 @@ def calculate_triangle_area():
         print(f"Площадь треугольника равна: {area:.2f}")
 
 
-def check_even_odd(number: int):
-    print("\n--- Задание 3: Проверка на чётность ---")
+def lesson_1_task_3():
+    print("\n--- Урок 1, Задание 3: Проверка на чётность ---")
+    number = get_int_input("Введите целое число для проверки: ")
     if number % 2 == 0:
         print(f"Число {number} — чётное.")
     else:
         print(f"Число {number} — нечётное.")
 
 
-def find_min_abs(a: float, b: float, c: float):
-    print("\n--- Задание 4: Меньшее по модулю число ---")
+def lesson_1_task_4():
+    print("\n--- Урок 1, Задание 4: Меньшее по модулю число ---")
+    print("Введите три вещественных числа:")
+    a = get_float_input("Первое число: ")
+    b = get_float_input("Второе число: ")
+    c = get_float_input("Третье число: ")
+
     abs_a = a if a >= 0 else -a
     abs_b = b if b >= 0 else -b
     abs_c = c if c >= 0 else -c
@@ -73,16 +79,11 @@ def lesson_1_menu():
         task = input("Введите номер задания: ").strip()
 
         if task == "2":
-            calculate_triangle_area()
+            lesson_1_task_2()
         elif task == "3":
-            num = get_int_input("Введите целое число для проверки: ")
-            check_even_odd(num)
+            lesson_1_task_3()
         elif task == "4":
-            print("Введите три вещественных числа:")
-            a = get_float_input("Первое число: ")
-            b = get_float_input("Второе число: ")
-            c = get_float_input("Третье число: ")
-            find_min_abs(a, b, c)
+            lesson_1_task_4()
         elif task == "0":
             break
         else:
@@ -109,4 +110,3 @@ def main_menu():
 
 if __name__ == "__main__":
     main_menu()
-
