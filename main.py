@@ -1,4 +1,7 @@
-print("https://github.com/ZahrebelnyiVolodymyr-2010/Learning")
+import random
+import sys
+
+print("https://github.com")
 
 
 def get_float_input(prompt: str) -> float:
@@ -6,7 +9,7 @@ def get_float_input(prompt: str) -> float:
         try:
             return float(input(prompt).replace(',', '.'))
         except ValueError:
-            print("Ошибка! Пожалуйста, введите корректное число. Предыдущие данные сохранены.")
+            print("Error! Please enter a valid number. Previous data has been saved.")
 
 
 def get_int_input(prompt: str) -> int:
@@ -14,12 +17,16 @@ def get_int_input(prompt: str) -> int:
         try:
             return int(input(prompt))
         except ValueError:
-            print("Ошибка! Введите целое число.")
+            print("Error! Please enter an integer.")
+
+
+def remove_spaces(text: str) -> str:
+    return text.replace(" ", "")
 
 
 def lesson_1_task_2():
-    print("\n--- Урок 1, Задание 2: Площадь треугольника ---")
-    print("Введите координаты вершин треугольника:")
+    print("\n--- Lesson 1, Task 2: Triangle Area ---")
+    print("Enter the coordinates of the triangle's vertices:")
     x1 = get_float_input("x1: ")
     y1 = get_float_input("y1: ")
     x2 = get_float_input("x2: ")
@@ -29,26 +36,26 @@ def lesson_1_task_2():
 
     area = 0.5 * abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2))
     if area == 0:
-        print("Точки лежат на одной прямой, такой треугольник не существует (площадь = 0).")
+        print("The points are collinear; such a triangle does not exist (area = 0).")
     else:
-        print(f"Площадь треугольника равна: {area:.2f}")
+        print(f"The area of the triangle is: {area:.2f}")
 
 
 def lesson_1_task_3():
-    print("\n--- Урок 1, Задание 3: Проверка на чётность ---")
-    number = get_int_input("Введите целое число для проверки: ")
+    print("\n--- Lesson 1, Task 3: Even or Odd Check ---")
+    number = get_int_input("Enter an integer to check: ")
     if number % 2 == 0:
-        print(f"Число {number} — чётное.")
+        print(f"The number {number} is even.")
     else:
-        print(f"Число {number} — нечётное.")
+        print(f"The number {number} is odd.")
 
 
 def lesson_1_task_4():
-    print("\n--- Урок 1, Задание 4: Меньшее по модулю число ---")
-    print("Введите три вещественных числа:")
-    a = get_float_input("Первое число: ")
-    b = get_float_input("Второе число: ")
-    c = get_float_input("Третье число: ")
+    print("\n--- Lesson 1, Task 4: Smallest Absolute Value ---")
+    print("Enter three floating-point numbers:")
+    a = get_float_input("First number: ")
+    b = get_float_input("Second number: ")
+    c = get_float_input("Third number: ")
 
     abs_a = a if a >= 0 else -a
     abs_b = b if b >= 0 else -b
@@ -65,18 +72,52 @@ def lesson_1_task_4():
         min_abs = abs_c
         min_val = c
 
-    print(f"Из чисел ({a}, {b}, {c}) меньшее по модулю: {min_val} (модуль = {min_abs})")
+    print(f"Out of ({a}, {b}, {c}), the number with the smallest absolute value is: {min_val} (abs = {min_abs})")
+
+
+def lesson_2_task_1():
+    print("\n--- Lesson 2, Task 1: Palindrome Check ---")
+    raw_text = input("Enter a string: ")
+    cleaned_text = remove_spaces(raw_text).lower()
+
+    if cleaned_text and cleaned_text == cleaned_text[::-1]:
+        print("The string is a palindrome.")
+    else:
+        print("The string is not a palindrome.")
+
+
+def lesson_2_task_2():
+    print("\n--- Lesson 2, Task 2: Word Count ---")
+    text = input("Enter a string of words separated by spaces: ")
+    words = text.split()
+    print(f"Number of words in the string: {len(words)}")
+
+
+def lesson_2_task_3():
+    print("\n--- Lesson 2, Task 3: Guess the Number ---")
+    secret = random.randint(1, sys.maxsize)
+    guess = 0
+    print(f"The computer has chosen an integer between 1 and {sys.maxsize}. Try to guess it!")
+
+    while secret != guess:
+        guess = get_int_input("Enter your guess: ")
+        if guess > secret:
+            print("Too high")
+        elif guess < secret:
+            print("Too low")
+        else:
+            print("Guessed!")
 
 
 def lesson_1_menu():
     while True:
-        print("\n=== Урок 1: Выберите задание ===")
-        print("2 - Площадь треугольника по координатам")
-        print("3 - Проверка числа на чётность")
-        print("4 - Меньшее по модулю из трёх чисел")
-        print("0 - Назад к выбору урока")
+        print("\n=== Lesson 1: Select a Task ===")
+        print("2 - Triangle area by coordinates")
+        print("3 - Check if a number is even or odd")
+        print("4 - Smallest absolute value of three numbers")
+        print("0 - Back to lesson selection")
 
-        task = input("Введите номер задания: ").strip()
+        task = input("Enter task number: ").strip()
 
         if task == "2":
             lesson_1_task_2()
@@ -87,25 +128,50 @@ def lesson_1_menu():
         elif task == "0":
             break
         else:
-            print("Такого задания нет. Попробуйте снова.")
+            print("Invalid task number. Please try again.")
+
+
+def lesson_2_menu():
+    while True:
+        print("\n=== Lesson 2: Select a Task ===")
+        print("1 - Remove spaces and check for palindrome")
+        print("2 - Count words in a string")
+        print("3 - 'Guess the Number' game")
+        print("0 - Back to lesson selection")
+
+        task = input("Enter task number: ").strip()
+
+        if task == "1":
+            lesson_2_task_1()
+        elif task == "2":
+            lesson_2_task_2()
+        elif task == "3":
+            lesson_2_task_3()
+        elif task == "0":
+            break
+        else:
+            print("Invalid task number. Please try again.")
 
 
 def main_menu():
     while True:
         print("\n==============================")
-        print("Выберите урок:")
-        print("1 - Урок 1 (Методы и базовые алгоритмы)")
-        print("0 - Выход из программы")
+        print("Select a lesson:")
+        print("1 - Lesson 1 (Methods and Basic Algorithms)")
+        print("2 - Lesson 2 (Strings and Loops)")
+        print("0 - Exit")
 
-        lesson = input("Введите номер урока: ").strip()
+        lesson = input("Enter lesson number: ").strip()
 
         if lesson == "1":
             lesson_1_menu()
+        elif lesson == "2":
+            lesson_2_menu()
         elif lesson == "0":
-            print("Работа завершена.")
+            print("Program finished.")
             break
         else:
-            print("Такого урока пока нет. Попробуйте снова.")
+            print("Invalid lesson number. Please try again.")
 
 
 if __name__ == "__main__":
