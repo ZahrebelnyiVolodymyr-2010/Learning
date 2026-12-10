@@ -1,7 +1,9 @@
 import random
-import sys
+import string
 
-print("https://github.com/ZahrebelnyiVolodymyr-2010/Learning")
+print("https://github.com")
+
+MAX_INT = 2147483647
 
 
 def get_float_input(prompt: str) -> float:
@@ -78,9 +80,10 @@ def lesson_1_task_4():
 def lesson_2_task_1():
     print("\n--- Lesson 2, Task 1: Palindrome Check ---")
     raw_text = input("Enter a string: ")
-    cleaned_text = remove_spaces(raw_text).lower()
+    no_spaces = remove_spaces(raw_text)
+    letters_only = "".join(ch for ch in no_spaces if ch.isalpha()).lower()
 
-    if cleaned_text and cleaned_text == cleaned_text[::-1]:
+    if letters_only and letters_only == letters_only[::-1]:
         print("The string is a palindrome.")
     else:
         print("The string is not a palindrome.")
@@ -89,15 +92,18 @@ def lesson_2_task_1():
 def lesson_2_task_2():
     print("\n--- Lesson 2, Task 2: Word Count ---")
     text = input("Enter a string of words separated by spaces: ")
-    words = text.split()
+    words = [
+        word for word in (token.strip(string.punctuation) for token in text.split())
+        if any(ch.isalpha() for ch in word)
+    ]
     print(f"Number of words in the string: {len(words)}")
 
 
 def lesson_2_task_3():
     print("\n--- Lesson 2, Task 3: Guess the Number ---")
-    secret = random.randint(1, sys.maxsize)
+    secret = random.randint(1, MAX_INT)
     guess = 0
-    print(f"The computer has chosen an integer between 1 and {sys.maxsize}. Try to guess it!")
+    print(f"The computer has chosen an integer between 1 and {MAX_INT}. Try to guess it!")
 
     while secret != guess:
         guess = get_int_input("Enter your guess: ")
