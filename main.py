@@ -1,7 +1,9 @@
+import array
+import math
 import random
 import string
 
-print("https://github.com")
+print("https://github.com/ZahrebelnyiVolodymyr-2010/Learning")
 
 MAX_INT = 2147483647
 
@@ -24,6 +26,65 @@ def get_int_input(prompt: str) -> int:
 
 def remove_spaces(text: str) -> str:
     return text.replace(" ", "")
+
+
+def calculate_arithmetic_mean(arr: array.array) -> float:
+    total = 0
+    for num in arr:
+        total += num
+    return total / len(arr)
+
+
+def calculate_geometric_mean(arr: array.array) -> float:
+    product = 1
+    for num in arr:
+        product *= num
+    return product ** (1 / len(arr))
+
+
+def is_prime(num: int) -> bool:
+    if num < 2:
+        return False
+    for i in range(2, math.isqrt(num) + 1):
+        if num % i == 0:
+            return False
+    return True
+
+
+def is_composite(num: int) -> bool:
+    return num > 1 and not is_prime(num)
+
+
+def get_prime_numbers(arr: array.array) -> array.array:
+    primes = array.array('i')
+    for num in arr:
+        if is_prime(num):
+            primes.append(num)
+    return primes
+
+
+def count_composite_numbers(arr: array.array) -> int:
+    count = 0
+    for num in arr:
+        if is_composite(num):
+            count += 1
+    return count
+
+
+def replace_evens_with_zeros(arr: array.array) -> array.array:
+    result = array.array(arr.typecode, arr)
+    for i in range(len(result)):
+        if result[i] % 2 == 0:
+            result[i] = 0
+    return result
+
+
+def count_zeros(arr: array.array) -> int:
+    count = 0
+    for num in arr:
+        if num == 0:
+            count += 1
+    return count
 
 
 def lesson_1_task_2():
@@ -115,6 +176,57 @@ def lesson_2_task_3():
             print("Guessed!")
 
 
+def lesson_4_task_1():
+    print("\n--- Lesson 4, Task 1: Arithmetic and Geometric Mean ---")
+    numbers = array.array('i')
+    for _ in range(400):
+        numbers.append(random.randint(1, 10))
+
+    arithmetic_mean = calculate_arithmetic_mean(numbers)
+    geometric_mean = calculate_geometric_mean(numbers)
+
+    print("Array values:")
+    print(" ".join(str(x) for x in numbers))
+    print(f"Arithmetic mean: {arithmetic_mean:.4f}")
+    print(f"Geometric mean: {geometric_mean:.4f}")
+
+
+def lesson_4_task_2():
+    print("\n--- Lesson 4, Task 2: Prime Numbers in Array ---")
+    numbers = array.array('i')
+    i = 0
+    while i < 1000:
+        numbers.append(random.randint(1, 1000))
+        i += 1
+
+    primes = get_prime_numbers(numbers)
+    print("Prime numbers in the array:")
+    print(" ".join(str(x) for x in primes))
+
+
+def lesson_4_task_3():
+    print("\n--- Lesson 4, Task 3: Composite Numbers Count ---")
+    numbers = array.array('i')
+    for _ in range(1000):
+        numbers.append(random.randint(1, 1000))
+
+    composite_count = count_composite_numbers(numbers)
+    print(composite_count)
+
+
+def lesson_4_task_4():
+    print("\n--- Lesson 4, Task 4: Replace Even Numbers with Zeros ---")
+    numbers = array.array('i')
+    i = 0
+    while i < 2000:
+        numbers.append(random.randint(1, 1000))
+        i += 1
+
+    modified_numbers = replace_evens_with_zeros(numbers)
+    zero_count = count_zeros(modified_numbers)
+    print(zero_count)
+
+
 def lesson_1_menu():
     while True:
         print("\n=== Lesson 1: Select a Task ===")
@@ -159,12 +271,38 @@ def lesson_2_menu():
             print("Invalid task number. Please try again.")
 
 
+def lesson_4_menu():
+    while True:
+        print("\n=== Lesson 4: Select a Task ===")
+        print("1 - Arithmetic and geometric mean (400 elements)")
+        print("2 - Prime numbers in array (1000 elements)")
+        print("3 - Composite numbers count (1000 elements)")
+        print("4 - Replace even numbers with zeros (2000 elements)")
+        print("0 - Back to lesson selection")
+
+        task = input("Enter task number: ").strip()
+
+        if task == "1":
+            lesson_4_task_1()
+        elif task == "2":
+            lesson_4_task_2()
+        elif task == "3":
+            lesson_4_task_3()
+        elif task == "4":
+            lesson_4_task_4()
+        elif task == "0":
+            break
+        else:
+            print("Invalid task number. Please try again.")
+
+
 def main_menu():
     while True:
         print("\n==============================")
         print("Select a lesson:")
         print("1 - Lesson 1 (Methods and Basic Algorithms)")
         print("2 - Lesson 2 (Strings and Loops)")
+        print("4 - Lesson 4 (Array Module)")
         print("0 - Exit")
 
         lesson = input("Enter lesson number: ").strip()
@@ -173,6 +311,8 @@ def main_menu():
             lesson_1_menu()
         elif lesson == "2":
             lesson_2_menu()
+        elif lesson == "4":
+            lesson_4_menu()
         elif lesson == "0":
             print("Program finished.")
             break
