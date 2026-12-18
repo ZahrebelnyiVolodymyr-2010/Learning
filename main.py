@@ -3,7 +3,7 @@ import math
 import random
 import string
 
-print("https://github.com")
+print("https://github.com/ZahrebelnyiVolodymyr-2010/Learning")
 
 MAX_INT = 2147483647
 
